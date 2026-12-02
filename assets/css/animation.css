@@ -1,0 +1,40 @@
+/* Animasi: keyframes, transisi halaman, reveal, skeleton, background */
+@keyframes pageIn{from{transform:translateY(4px)}to{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+.page-enter{animation:none}
+
+/* Scroll reveal (tanpa opacity:0 awal agar tidak muncul layar putih sesaat) */
+.js .reveal{transform:translateY(6px);transition:transform .22s var(--ease),box-shadow .25s;transition-delay:var(--d,0ms)}
+.js .reveal.in{transform:none}
+.js .stat-card.reveal.in:hover{transform:translateY(-4px) scale(1.01);transition-delay:0ms}
+.js .card.reveal.in:hover{box-shadow:var(--shadow-lg)}
+
+/* Latar dekoratif (radial-gradient ringan tanpa blur/animasi terus-menerus) */
+.bg-shapes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg-shapes span{position:absolute;border-radius:50%}
+.bg-shapes span:nth-child(1){width:560px;height:560px;background:radial-gradient(circle,rgba(191,227,216,.55) 0%,transparent 70%);top:-180px;right:4%}
+.bg-shapes span:nth-child(2){width:480px;height:480px;background:radial-gradient(circle,rgba(243,227,176,.45) 0%,transparent 70%);bottom:-160px;left:26%}
+.bg-shapes span:nth-child(3){width:420px;height:420px;background:radial-gradient(circle,rgba(207,230,226,.5) 0%,transparent 70%);top:34%;left:-140px}
+
+/* Ripple */
+.ripple-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none}
+
+/* Skeleton loading */
+.js body.is-loading [data-skel]{color:transparent;border-radius:8px;min-width:48px;background:linear-gradient(90deg,#E4EDEA 25%,#F4F8F6 50%,#E4EDEA 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.js body.is-loading .table td>*,.js body.is-loading .table td{color:transparent}
+.js body.is-loading .table td>*{visibility:hidden}
+.js body.is-loading .table tbody td{background:linear-gradient(90deg,#EEF4F2 25%,#F8FBFA 50%,#EEF4F2 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-top:6px solid #fff}
+.js body.is-loading .donut{opacity:.4}
+.js body:not(.is-loading) [data-skel]{animation:pageFade .5s both}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .bg-shapes span{animation:none}
+}
